@@ -64,6 +64,8 @@ Simulation (GHDL) here. The QSPI XIP path is exercised on the ECP5-5G
 evaluation board by the spirit FPGA flow and the nvme FPGA test harnesses.
 Not silicon-validated.
 
+Known bugs: [BUGS.md](BUGS.md).
+
 ## License
 
 Copyright 2026 CoreTensor Inc.

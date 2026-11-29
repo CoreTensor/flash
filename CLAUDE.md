@@ -37,6 +37,8 @@ Testbenches open hex files by paths relative to the repository root
 
 ## Policies
 
+- Known bugs are listed in BUGS.md. Record a bug you find but do not fix
+  there; the commit that fixes a bug deletes its entry.
 - Keep the subsystem controller-agnostic (no NVMe/eMMC specifics here).
 - If the test is correct, fix the RTL. Run `make check` before committing.
 - New files carry the SPDX header (copyright CoreTensor Inc.,
