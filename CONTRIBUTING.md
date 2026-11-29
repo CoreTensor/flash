@@ -24,12 +24,19 @@ SPDX-License-Identifier: CERN-OHL-P-2.0
    dependency's pull request first; after it merges, pin the merged commit
    here (child first, parent second). Do not point `.gitmodules` at a fork.
    Details: `rtl-build/docs/workflow.md`.
-4. Keep commits focused, with descriptive messages.
+4. Keep commits focused, with descriptive messages, and signed off
+   (`git commit -s`, see below).
 
 New files carry the SPDX header used throughout the repository
 (copyright CoreTensor Inc., license CERN-OHL-P-2.0).
 
 ## Contribution terms
 
-This repository is licensed under CERN-OHL-P-2.0. Unless you state
-otherwise, contributions you submit are licensed under the same terms.
+Sign off every commit (`git commit -s`). The `Signed-off-by:` line
+certifies the [Developer Certificate of Origin 1.1](https://developercertificate.org/)
+for your contribution: that you wrote it, or otherwise have the right to
+submit it under this repository's license. Pull requests containing
+commits without a sign-off are not merged.
+
+This repository is licensed under CERN-OHL-P-2.0. Contributions are licensed
+under the same terms.
