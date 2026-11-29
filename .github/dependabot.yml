@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 CoreTensor Inc.
+# SPDX-License-Identifier: CERN-OHL-P-2.0
+#
+# Weekly update PRs, each validated by CI before merge.
+version: 2
+updates:
+  # Submodule pins (rtl-build, common, ...) move to upstream main
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: weekly
+  # Pinned action SHAs in .github/workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
