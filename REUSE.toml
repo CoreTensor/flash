@@ -1,0 +1,11 @@
+version = 1
+
+# Files that cannot carry an inline SPDX header (data, generated lockfiles).
+[[annotations]]
+path = [
+    "tests/vunit/qspi_offset_test_data.hex",
+    "tests/vunit/qspi_test_data.hex",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 CoreTensor Inc."
+SPDX-License-Identifier = "CERN-OHL-P-2.0"

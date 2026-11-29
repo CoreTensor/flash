@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 CoreTensor Inc.
+# SPDX-License-Identifier: CERN-OHL-P-2.0
+#
+# GHDL build state and logs
+work/
+work_cov/
+*.cf
+*.ghw
+*.o
+*.elf
+__pycache__/
+.pytest_cache/
+
+# FPGA build outputs
+fpga/ecp5/*.bit
+fpga/ecp5/*.config
+fpga/ecp5/*.json
+fpga/ecp5/*_pnr.log
+fpga/ecp5/seed-*/
+fpga/ecp5/*.tar.gz

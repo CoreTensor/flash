@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 CoreTensor Inc.
+# SPDX-License-Identifier: CERN-OHL-P-2.0
+#
+[submodule "rtl-build"]
+	path = rtl-build
+	url = https://github.com/CoreTensor/rtl-build.git
+[submodule "common"]
+	path = common
+	url = https://github.com/CoreTensor/common.git
