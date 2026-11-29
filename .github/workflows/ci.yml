@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 CoreTensor Inc.
+# SPDX-License-Identifier: CERN-OHL-P-2.0
+#
+# Baseline CI: REUSE license compliance and the repository's make
+# checks on a standard GitHub-hosted runner (ubuntu-24.04: 4 vCPU,
+# 16 GB RAM).  GitHub sets CI=true, which tests/skip.mk may use to skip
+# testbenches that do not fit the runner (see that file).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reuse:
+    name: REUSE compliance
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5  # v6.0.0
+
+  check:
+    name: make check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          # pinned submodules, non-recursive (same as 'make setup')
+          submodules: true
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ghdl
+
+      - name: Tool and dependency versions
+        run: make doctor
+
+      - name: make check
+        run: make check
+
+      - name: Upload simulation logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: logs
+          path: work/logs/
+          if-no-files-found: ignore
