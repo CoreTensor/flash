@@ -18,7 +18,7 @@ nvme, soc and spirit. See README.md.
 ```
 rtl/ rtl/onfi/  synthesizable sources (+ qspi_flash_model, simulation only)
 tests/vunit/    tb_<module>.vhd testbenches + hex data, skip lists in tests/skip.mk
-docs/           architecture notes
+DESIGN.md       design notes
 sources.mk      compile-order manifest (FLASH_PKGS, FLASH_SRCS)
 flash.mk        project rules; Makefile: thin entry point
 rtl-build/ common/   pinned submodules
@@ -37,6 +37,8 @@ Testbenches open hex files by paths relative to the repository root
 
 ## Policies
 
+- Known bugs are listed in BUGS.md. Record a bug you find but do not fix
+  there; the commit that fixes a bug deletes its entry.
 - Keep the subsystem controller-agnostic (no NVMe/eMMC specifics here).
 - If the test is correct, fix the RTL. Run `make check` before committing.
 - New files carry the SPDX header (copyright CoreTensor Inc.,

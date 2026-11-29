@@ -34,7 +34,7 @@ XIP boot on the ECP5 board).
 `sources.mk` exports `FLASH_PKGS` and `FLASH_SRCS` (compile order, prefixed
 with `$(FLASH_DIR)`); `FLASH_SRCS` includes the simulation model
 `qspi_flash_model`. Dependencies: `common` (`safe_numeric_pkg`, `axi4_pkg`).
-More detail on the controller and ONFI path: [docs/architecture.md](docs/architecture.md).
+Design notes: [DESIGN.md](DESIGN.md).
 
 ## Quick start
 
@@ -63,6 +63,8 @@ missing.
 Simulation (GHDL) here. The QSPI XIP path is exercised on the ECP5-5G
 evaluation board by the spirit FPGA flow and the nvme FPGA test harnesses.
 Not silicon-validated.
+
+Known bugs: [BUGS.md](BUGS.md).
 
 ## License
 
