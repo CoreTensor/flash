@@ -18,7 +18,7 @@ nvme, soc and spirit. See README.md.
 ```
 rtl/ rtl/onfi/  synthesizable sources (+ qspi_flash_model, simulation only)
 tests/vunit/    tb_<module>.vhd testbenches + hex data, skip lists in tests/skip.mk
-docs/           architecture notes
+DESIGN.md       design notes
 sources.mk      compile-order manifest (FLASH_PKGS, FLASH_SRCS)
 flash.mk        project rules; Makefile: thin entry point
 rtl-build/ common/   pinned submodules
