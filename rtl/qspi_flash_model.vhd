@@ -63,7 +63,6 @@ architecture sim of qspi_flash_model is
         return m;
     end function;
 
-    signal mem : mem_t := init_mem;
 
     -- Internal state
     type model_state_t is (
@@ -108,6 +107,10 @@ begin
     spi_io_i <= drive_io;
 
     process
+        -- Flash contents.  A process variable, not a signal: GHDL keeps
+        -- per-bit driver state for signals, which made a 5 MB model cost
+        -- ~14 GB of RAM.  Only this process accesses the array.
+        variable mem : mem_t := init_mem;
         variable cur_addr : natural;
         variable byte_out : std_logic_vector(7 downto 0);
         variable full_cmd : std_logic_vector(7 downto 0);
@@ -134,7 +137,7 @@ begin
                 erase_base := (erase_base / 4096) * 4096;  -- Align to 4KB
                 for i in 0 to 4095 loop
                     if erase_base + i < G_SIZE_BYTES then
-                        mem(erase_base + i) <= x"FF";
+                        mem(erase_base + i) := x"FF";
                     end if;
                 end loop;
                 sr_wel <= '0';
@@ -323,7 +326,7 @@ begin
                         if sr_wel = '1' then
                             cur_addr := safe_to_nat(unsigned(addr_reg)) mod G_SIZE_BYTES;
                             -- Page program can only clear bits (0→0), not set (0→1)
-                            mem(cur_addr) <= mem(cur_addr) and
+                            mem(cur_addr) := mem(cur_addr) and
                                 (pg_byte_in(6 downto 0) & spi_io_o(0));
                             -- Increment within page (wraps at 256-byte boundary)
                             addr_reg(7 downto 0) <= std_logic_vector(
