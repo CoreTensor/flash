@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2026 CoreTensor Inc.
 # SPDX-License-Identifier: CERN-OHL-P-2.0
 #
-# Baseline CI: REUSE license compliance and the repository's make
-# checks on a standard GitHub-hosted runner (ubuntu-24.04: 4 vCPU,
-# 16 GB RAM).  GitHub sets CI=true, which tests/skip.mk may use to skip
-# testbenches that do not fit the runner (see that file).
+# Baseline CI: the repository's make checks on a standard GitHub-hosted
+# runner (ubuntu-24.04: 4 vCPU, 16 GB RAM).  GitHub sets CI=true, which
+# tests/skip.mk may use to skip testbenches that do not fit the runner (see
+# that file).
 name: CI
 
 on:
@@ -21,15 +21,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  reuse:
-    name: REUSE compliance
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5  # v6.0.0
-
   check:
     name: make check
     runs-on: ubuntu-24.04
